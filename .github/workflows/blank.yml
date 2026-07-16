@@ -1,6 +1,28 @@
+name: Deploy test
+
 on:
   push:
     branches:
       - main
       - feature/**
   workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1
+        with:
+          host: 217.198.91.163
+          username: github
+          port: 2010
+          key: ${{ secrets.SSH_PRIVATE_KEY_VMCLOUDAPP01TEST }}
+          script: |
+            hostname
+            whoami
+            date
